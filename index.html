@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma sélection – Noël &amp; anniversaire</title>
+<meta name="description" content="Ma liste de cadeaux pour Noël et mon anniversaire : prix, bons plans et liens.">
+<meta property="og:title" content="Ma sélection – Noël &amp; anniversaire">
+<meta property="og:description" content="Ma liste de cadeaux : prix, bons plans et liens.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#03050b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#03050b;
+  --pms286:#0033A0; --pms293:#003DA5; --pms2935:#0057B8;
+  --white:#ffffff; --text:#eef2fa; --muted:#98a6c3; --tint:#6ea4ff;
+  --glass:rgba(10,16,32,.55); --edge:rgba(255,255,255,.09);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --serif:"Bodoni Moda","Didot",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gap:clamp(16px,3vw,32px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--black)}
+body{color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--tint);outline-offset:3px}
+
+/* Fond fixe : le site défile par-dessus */
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vmax 50vmax at 85% -5%,rgba(0,87,184,.55),transparent 60%),
+  radial-gradient(55vmax 55vmax at -10% 45%,rgba(0,51,160,.5),transparent 62%),
+  radial-gradient(50vmax 40vmax at 90% 105%,rgba(0,61,165,.45),transparent 60%),
+  var(--black)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,11,.15),rgba(3,5,11,.55))}
+
+.wrap{width:min(1020px,100% - 2*var(--gap));margin-inline:auto}
+
+/* Accueil */
+.hero{padding:clamp(80px,16vh,170px) 0 clamp(48px,9vh,96px)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7.4vw,5.2rem);line-height:1.05;letter-spacing:-.015em;color:var(--white);max-width:13ch;animation:enter 1.4s var(--ease) both}
+.hero p{margin-top:clamp(18px,3vw,30px);max-width:46ch;color:var(--muted);font-weight:300;font-size:clamp(1rem,1.6vw,1.12rem);animation:enter 1.4s .18s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Barre flottante */
+.bar{position:sticky;top:14px;z-index:5;margin-bottom:var(--gap)}
+.bar-in{display:flex;justify-content:center;align-items:center;width:fit-content;max-width:100%;margin-inline:auto;padding:8px;background:var(--glass);border:1px solid var(--edge);border-radius:999px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+.tabs{position:relative;display:flex;gap:2px}
+.pill{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:linear-gradient(135deg,var(--pms286),var(--pms2935));transition:transform .6s var(--ease),width .6s var(--ease);box-shadow:0 6px 22px -8px rgba(0,87,184,.8)}
+.tabs button{position:relative;background:none;border:0;color:var(--muted);font:500 .92rem var(--sans);padding:10px clamp(14px,2.4vw,22px);border-radius:999px;cursor:pointer;transition:color .5s var(--ease)}
+.tabs button:hover{color:var(--white)}
+.tabs button[aria-pressed="true"]{color:var(--white)}
+
+/* Cadeaux */
+.list{list-style:none;padding:0;display:grid;gap:var(--gap);margin-bottom:var(--gap)}
+.gift{display:grid;grid-template-columns:clamp(96px,16vw,148px) 1fr auto;gap:12px clamp(18px,3.5vw,36px);align-items:center;padding:clamp(16px,2.4vw,26px);background:var(--glass);border:1px solid var(--edge);border-radius:28px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .7s var(--ease),transform .7s var(--ease),background .7s var(--ease);opacity:0;transform:translateY(14px)}
+.gift.in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease),border-color .7s var(--ease),background .7s var(--ease)}
+.gift:hover{border-color:rgba(110,164,255,.4);background:rgba(14,24,48,.62)}
+.thumb{aspect-ratio:1;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(150deg,var(--pms2935),var(--pms286) 55%,#020510);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);color:var(--white);opacity:.92}
+.info small{display:block;color:var(--tint);font-size:.84rem;font-weight:500;margin-bottom:6px}
+.info h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.2;color:var(--white)}
+.info p{color:var(--muted);font-weight:300;margin-top:8px;max-width:48ch;font-size:.97rem}
+.deal{display:inline-block;margin-top:14px;font-size:.84rem;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,var(--pms286),var(--pms2935));color:var(--white)}
+.deal b{font-weight:600}
+.buy{text-align:right}
+.price{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.15rem);line-height:1;color:var(--white)}
+.old{display:block;color:var(--muted);font-size:.85rem;text-decoration:line-through;margin-top:4px}
+.unit{display:block;color:var(--tint);font-size:.8rem;font-weight:500;margin-top:4px}
+
+/* Bouton : blanc, texte PMS 2935, survol calme */
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:12px 22px;border-radius:999px;background:var(--white);color:var(--pms2935);text-decoration:none;font-weight:600;font-size:.9rem;box-shadow:0 0 0 0 rgba(0,87,184,0);transition:background .6s var(--ease),color .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform .6s var(--ease)}
+.btn:hover{background:var(--pms2935);color:var(--white);transform:translateY(-1px);box-shadow:0 10px 32px -10px rgba(0,87,184,.9)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(0);transition-duration:.2s}
+
+.recap{width:fit-content;margin:clamp(4px,1vw,12px) auto 0 0;padding:9px 18px;font-size:.9rem;color:var(--muted);background:var(--glass);border:1px solid var(--edge);border-radius:999px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transform:translateY(14px)}
+.recap.in{opacity:1;transform:none;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.recap strong{font-family:var(--serif);font-weight:500;font-size:1.1rem;color:var(--white);margin-left:4px}
+.empty{padding:48px 0;color:var(--muted);text-align:center}
+footer{padding:clamp(32px,6vh,56px) 0 clamp(48px,8vh,80px);color:var(--muted);font-size:.88rem;font-weight:300;text-align:center}
+
+@media(max-width:720px){
+  .gift{grid-template-columns:92px 1fr;border-radius:24px}
+  .buy{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;text-align:left;margin-top:6px}
+  .btn{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01s!important}.gift{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Ma sélection pour Noël et mon anniversaire</h1>
+    <p>Maman, papa, voici les cadeaux qui me font vraiment envie. J’ai déjà cherché les meilleurs prix et les bons plans pour vous simplifier la vie.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="bar" aria-label="Filtres">
+    <div class="bar-in">
+      <div class="tabs" id="tabs">
+        <span class="pill" id="pill"></span>
+        <button data-f="all" aria-pressed="true">Tout</button>
+        <button data-f="Noël" aria-pressed="false">Noël</button>
+        <button data-f="Anniversaire" aria-pressed="false">Anniversaire</button>
+      </div>
+    </div>
+  </nav>
+  <main><ul class="list" id="list"></ul></main>
+  <section class="recap" id="recap" aria-label="Récapitulatif"></section>
+</div>
+
+<footer>
+  <div class="wrap">Prix relevés en novembre 2026, ils peuvent évoluer.</div>
+</footer>
+
+<script>
+/* ============ MODIFIE TES CADEAUX ICI ============
+   occasion : "Noël" ou "Anniversaire"
+   price    : prix habituel en €
+   deal     : (optionnel) { shop, price, note } pour un bon plan
+   image    : (optionnel) lien ou chemin, ex. "images/casque.jpg"
+   link     : lien vers la page du produit
+================================================= */
+const gifts = [
+  { name:"Sangle tour de cou", occasion:"Anniversaire", price:4.90, desc:"Pour porter la radiocommande au cou.", deal:{shop:"La Caméra Embarquée", price:4.41, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/accessoires-et-pieces-radio-fpv/16696-sangle-tour-de-cou-lce-avec-boucle-a-degagement-rapide.html", image:"images/sangle.jpg" },
+  { name:"Adaptateur LemonFPV", occasion:"Anniversaire", price:2.40, desc:"Petit adaptateur coudé pour orienter l’antenne.", deal:{shop:"La Caméra Embarquée", price:2.16, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/cables-adaptateurs-connecteurs-fpv/14579-adaptateur-lemonfpv-sma-male-a-90-vers-sma-femelle.html", image:"images/adp.jpg" },
+  { name:"Strap batterie LiPo", occasion:"Noël", price:1.60, desc:"Strap en tissu renforcé et antidérapant, Lipo LCE 200 x 15.", deal:{shop:"La Caméra Embarquée", price:1.44, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/straps-pour-batteries-fpv/18689-9588-strap-batterie-lce-en-tissu-renforce.html", image:"images/strap.jpg" },
+  { name:"Câbles Vecys U.F.L1 (lot de 2)", occasion:"Anniversaire", price:7.59, desc:"Lot de 2 câbles coaxiaux.", unit:"pour les 2 câbles", link:"https://www.amazon.fr/gp/product/B0C89RNC7S/ref=ewc_pr_img_4?smid=A2C2BIPUN7OXO5&th=1", image:"images/Cable.avif" },
+  { name:"Testeur de batterie LiPo LemonFPV ", occasion:"Noël", price:3.90, desc:"Vérifier la tension des batteries LiPo, avec alarme.", deal:{shop:"La Caméra Embarquée", price:3.51, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/accessoires-pour-batteries-fpv/14544-testeur-de-batterie-lipo-lemonfpv-1-8s-avec-alarme.html", image:"images/testeur.jpg" },
+  { name:"RadioMaster TX15 MAX", occasion:"Anniversaire", price:239.90, desc:"Radiocommande RadioMaster TX15 MAX ELRS 2.4Ghz. 500g", deal:{shop:"La Caméra Embarquée", price:227.91, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/radiocommandes-fpv/18784-9706-radiocommande-radiomaster-tx15-max-elrs-24ghz.html#/20-couleur-rouge", image:"images/TX15.jpg" },
+  { name:"Pîles RadioMaster 18650 3200 mAh", occasion:"Anniversaire", price:14.90, desc:"Pîles d'alimenter de la radiocommande.", deal:{shop:"La Caméra Embarquée", price:14.16, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/accessoires-et-pieces-radio-fpv/19417-accus-rechargeables-radiomaster-18650-3200mah.html", image:"images/Piles.jpg" },
+  { name:"Sac de sécurité SunnyLife", occasion:"Noël", price:12.90, desc:"Sac de transport et de stockage inifugier pour batteries.", deal:{shop:"La Caméra Embarquée", price:12.26, note:"en promotion"}, link:"https://www.lacameraembarquee.fr/batteries-et-chargeurs-dji-air-3/17310-sac-de-securite-sunnylife-pour-batteries-lipo.html", image:"images/sac.jpg" },
+  { name:"Antennes UFL RHCP (x2)", occasion:"Noël", price:27.98, desc:"Il en faut deux : le prix affiché correspond bien aux deux antennes (13,99 € l’unité, soit 27,98 €). Directionnelles, format sucette, SMA intérieur aiguille, rouges.", deal:{shop:"Amazon", price:26.58, note:"−5 % en prenant les deux"}, unit:"pour les 2 antennes", link:"https://www.amazon.fr/gp/product/B0BNQGKRHH/ref=ewc_pr_img_1?smid=AI3D1H8LSWD4O&th=1", image:"images/antenne.avif" },
+  { name:"DarwinFPV BabyApe Ⅱ", occasion:"Noël", price:207.99, desc:"Drone FPV freestyle 3.5 pouces, >250g", link:"https://darwinfpv.com/products/darwinfpv-babyape-%E2%85%B1-freestyle-fpv-drone?variant=42544035332271", image:"images/Drone.jpg" },
+  { name:"Chargeur SKYRC S65", occasion:"Noël", price:48.58, desc:"Chargeur pour batteries 6A Li-Po, Li-ion.", link:"https://www.amazon.fr/gp/product/B07RYFY8D8/ref=ox_sc_act_title_3?smid=A1MOIP8FPDRRJH&psc=1", image:"images/s65.avif" }
+];
+/* ================================================== */
+
+const fmt = n => n.toLocaleString("fr-FR",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2}) + " €";
+const list = document.getElementById("list"), recapEl = document.getElementById("recap");
+const tabs = document.getElementById("tabs"), pill = document.getElementById("pill");
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+let filter = "all";
+
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12}) : null;
+
+function renderRecap(){
+  const t = Math.round(gifts.filter(g => filter==="all" || g.occasion===filter).reduce((n,g) => n + (g.deal ? g.deal.price : g.price), 0)*100)/100;
+  recapEl.innerHTML = `Total :<strong>${fmt(t)}</strong>`;
+  if(!recapEl.classList.contains("in")) io ? io.observe(recapEl) : recapEl.classList.add("in");
+}
+
+function movePill(){
+  const b = tabs.querySelector('[aria-pressed="true"]');
+  pill.style.width = b.offsetWidth + "px";
+  pill.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+
+function render(){
+  const items = gifts.filter(g => filter==="all" || g.occasion===filter);
+  list.innerHTML = items.length ? items.map(g => {
+    const best = g.deal ? g.deal.price : g.price;
+    const ini = `<span>${g.name.charAt(0)}</span>`;
+    const thumb = g.image ? `<img src="${g.image}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${g.name.charAt(0)}'}))">` : ini;
+    const deal = g.deal ? `<span class="deal">Bon plan : <b>${fmt(g.deal.price)}</b> chez ${g.deal.shop}${g.deal.note ? ", " + g.deal.note : ""}</span>` : "";
+    const old = g.deal ? `<span class="old">${fmt(g.price)}</span>` : "";
+    const unit = g.unit ? `<span class="unit">${g.unit}</span>` : "";
+    return `<li class="gift">
+      <div class="thumb">${thumb}</div>
+      <div class="info"><small>${g.occasion}</small><h2>${g.name}</h2><p>${g.desc}</p>${deal}</div>
+      <div class="buy"><div><span class="price">${fmt(best)}</span>${old}${unit}</div>
+      <a class="btn" href="${g.link}" target="_blank" rel="noopener">Voir le produit ${arrow}</a></div>
+    </li>`;
+  }).join("") : `<li class="empty">Rien dans cette catégorie pour le moment.</li>`;
+  list.querySelectorAll(".gift").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+}
+
+tabs.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  filter = b.dataset.f;
+  tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  movePill(); render(); renderRecap();
+});
+addEventListener("resize", movePill);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(movePill);
+render(); renderRecap(); movePill();
+</script>
+</body>
+</html>
